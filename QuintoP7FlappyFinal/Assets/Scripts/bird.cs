@@ -37,6 +37,8 @@ public class bird : MonoBehaviour
     {
         isDead = true;
         anim.SetTrigger("Dead");
+        //call the BirdDied function of GameControl script
+        GameControl.instance.BirdDied();
     }
 
 }
