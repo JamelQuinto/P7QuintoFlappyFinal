@@ -11,6 +11,8 @@ public class GameControl : MonoBehaviour
 
     public static GameControl instance;
 
+    public float scrollSpeed = -1.5f;
+
     void Awake()
     {
         //check if instance already exists

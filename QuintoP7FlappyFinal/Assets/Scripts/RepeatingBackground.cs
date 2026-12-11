@@ -1,0 +1,34 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class RepeatingBackground : MonoBehaviour
+{
+    //create two variables to hold the width of the background and the starting position of the background
+    private BoxCollider2D groundCollider;
+    private float groundHorizontalLength;
+    // Start is called before the first frame update
+    void Start()
+    {
+        //get the BoxCollider2D component of the object and assign it to the variable
+        groundCollider = GetComponent<BoxCollider2D>();
+        //get the horizontal length of the collider
+        groundHorizontalLength = groundCollider.size.x;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (transform.position.x < -groundHorizontalLength)
+        {
+            RepositionBackground();
+        }
+    }
+
+    private void RepositionBackground()
+    {
+        //move the background to the right by the length of the background
+        Vector2 groundOffset = new Vector2(groundHorizontalLength * 2f, 0);
+        transform.position = (Vector2)transform.position + groundOffset;
+    }
+}

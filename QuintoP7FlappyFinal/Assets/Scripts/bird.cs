@@ -35,6 +35,9 @@ public class bird : MonoBehaviour
 
     void OnCollisionEnter2D ()
     {
+        //I'm going to set velocity to zero so that the bird stops moving
+        rb2d.velocity = Vector2.zero;
+
         isDead = true;
         anim.SetTrigger("Dead");
         //call the BirdDied function of GameControl script
