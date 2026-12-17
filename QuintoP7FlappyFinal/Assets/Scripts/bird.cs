@@ -11,11 +11,17 @@ public class bird : MonoBehaviour
     private Rigidbody2D rb2d;
     private Animator anim;
 
+    public AudioClip flap;
+    public AudioClip die;
+
+    AudioSource audiosource;
+
     // Start is called before the first frame update
     void Start()
     {
         rb2d = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        audiosource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -29,6 +35,8 @@ public class bird : MonoBehaviour
                 rb2d.AddForce (new Vector2 (0, upforce));
 
                 anim.SetTrigger("Flap");
+                //play the flap sound
+                PlaySound(flap);
             }
         }
     }
@@ -42,6 +50,12 @@ public class bird : MonoBehaviour
         anim.SetTrigger("Dead");
         //call the BirdDied function of GameControl script
         GameControl.instance.BirdDied();
+        //play the die sound
+        PlaySound(die);
     }
 
+    public void PlaySound(AudioClip clip)
+    {
+        audiosource.PlayOneShot(clip);
+    }
 }
